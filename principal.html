@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroSound | Tienda Principal</title>
+    <style>
+        :root {
+            --azul-aero: #00a8ff;
+            --verde-aero: #4cd137;
+            --celeste-brillante: #00d2d3;
+            --oscuro: #2f3640;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        /* Fondo de Peces fijo a 1920x1080 adaptativo con filtro */
+        body { 
+            background: linear-gradient(rgba(224, 247, 250, 0.35), rgba(232, 245, 233, 0.35)), 
+                        url('imagenes/fondo_peces.jpg') no-repeat center center fixed; 
+            background-size: cover;
+            color: var(--oscuro);
+            min-height: 100vh;
+        }
+        
+        /* Cabecera Cristalina Frutiger Aero */
+        header {
+            height: 100px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.85), rgba(255,255,255,0.55));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            border-bottom: 2px solid rgba(255,255,255,0.6);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .header-title { font-size: 2.2rem; color: #ffffff; text-shadow: 0 0 8px var(--azul-aero), 0 0 15px var(--celeste-brillante); font-weight: 900; }
+        .eslogan { font-style: italic; color: #44bd32; font-weight: bold; font-size: 1.1rem; }
+
+        /* Menú con botones estilo gel brillante */
+        nav {
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 12px;
+            gap: 12px;
+            border-bottom: 3px solid var(--celeste-brillante);
+        }
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 20px;
+            background: linear-gradient(to bottom, #00d2d3 0%, #00a8ff 100%);
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1), inset 0 2px 0 rgba(255,255,255,0.4);
+            transition: all 0.3s ease;
+        }
+        nav a:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 15px rgba(0, 168, 255, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .container { max-width: 1200px; margin: 30px auto; padding: 20px; }
+        .section-title { text-align: center; margin-bottom: 30px; color: #0086b3; font-size: 2.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+
+        /* Grid de Productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.7);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,168,255,0.2); }
+        .card img { width: 100%; height: 250px; object-fit: cover; background-color: #fff;}
+        .card h3 { margin: 15px 0; font-size: 1.4rem; color: #006699; }
+        .price { font-size: 1.3rem; color: var(--verde-aero); font-weight: bold; margin-bottom: 15px; }
+
+        /* Controles de Cantidad */
+        .controls { display: flex; justify-content: center; align-items: center; gap: 15px; }
+        .btn-qty {
+            background: linear-gradient(to bottom, #4cd137 0%, #44bd32 100%);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1), inset 0 2px 0 rgba(255,255,255,0.3);
+        }
+        .qty { font-size: 1.2rem; font-weight: bold; width: 30px; }
+
+        /* Paneles de Carrito e Interfaces */
+        .cart-section {
+            background: #1e1e24;
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        .total-box {
+            font-size: 2.2rem;
+            color: #ffffff;
+            text-shadow: 0 0 10px #b39ddb, 0 0 20px #9575cd;
+            margin-top: 20px;
+            text-align: right;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            padding: 12px; border-radius: 10px; border: 1px solid #b2bec3; width: 100%; font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="musicaFondo" src="Musica/musica_fondo.mp3" loop></audio>
+
+    <img src="imagenes/delfin_animado.gif" alt="Delfín Flotando" style="position: fixed; bottom: 12%; left: 5%; width: 160px; height: auto; z-index: -1; pointer-events: none; filter: drop-shadow(0 0 8px rgba(255,255,255,0.6));">
+    <img src="imagenes/burbujas_animadas.gif" alt="Burbujas Flotando" style="position: fixed; top: 0; right: 0; width: 220px; height: 100vh; object-fit: cover; z-index: -1; pointer-events: none; opacity: 0.65;">
+
+    <header>
+        <div class="logo-area" style="display: flex; align-items: center; gap: 12px;">
+            <img src="imagenes/logo_delfin.png" alt="Logo Delfín" style="height: 55px; width: auto; filter: drop-shadow(0px 0px 8px rgba(0,210,211,0.7));">
+            <span style="color: #0086b3; font-weight: 900;">AeroSound</span>
+        </div>
+        <div class="header-title">AEROSOUND...</div>
+        <div class="eslogan">¡SPLASH DE SONIDO PURO!</div>
+    </header>
+
+    <nav>
+        <a href="principal.html">Nosotros</a>
+        <a href="pasteles.html">In-Ear</a>
+        <a href="postres.html">Diademas</a>
+        <a href="pays.html">Gamer</a>
+        <a href="#carrito">Pedidos</a>
+        <a href="#carrito">Precios</a>
+    </nav>
+
+    <div class="container">
+        <h2 class="section-title">Audífonos Destacados</h2>
+        
+        <div class="products-grid">
+            <div class="card">
+                <img src="Imagenes/audifono1.jpeg" alt="Aero Buds">
+                <h3>Aero Buds Básicos</h3>
+                <div class="price">$140</div>
+                <div class="controls">
+                    <button class="btn-qty" onclick="cambiarCantidad(1, -1)">-</button>
+                    <span class="qty" id="qty-1">0</span>
+                    <button class="btn-qty" onclick="cambiarCantidad(1, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Imagenes/audifono2.jpeg" alt="Aero Pro">
+                <h3>Aero Pro In-Ear</h3>
+                <div class="price">$120</div>
+                <div class="controls">
+                    <button class="btn-qty" onclick="cambiarCantidad(2, -1)">-</button>
+                    <span class="qty" id="qty-2">0</span>
+                    <button class="btn-qty" onclick="cambiarCantidad(2, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Imagenes/audifono3.jpeg" alt="Aero Crystal">
+                <h3>Aero Crystal Diadema</h3>
+                <div class="price">Desde $5,000</div>
+                <div class="controls">
+                    <button class="btn-qty" onclick="cambiarCantidad(3, -1)">-</button>
+                    <span class="qty" id="qty-3">0</span>
+                    <button class="btn-qty" onclick="cambiarCantidad(3, 1)">+</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="cart-section" id="carrito">
+            <h2>🛒 Resumen de Compra</h2>
+            <div id="items-carrito" style="margin-top: 15px; font-size: 1.1rem;">
+                <p>No has seleccionado ningún producto todavía.</p>
+            </div>
+            <div class="total-box">
+                Total: $<span id="total-general">0</span>
+            </div>
+        </section>
+
+        <section class="cart-section" style="background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.6); color: var(--oscuro);">
+            <h2 style="color: #0086b3; margin-bottom: 20px;">💳 Datos de Envío y Pago</h2>
+            <form id="formPago" onsubmit="procesarPago(event)" style="display: flex; flex-direction: column; gap: 15px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <input type="text" id="nombre" placeholder="Nombre(s)" required>
+                    <input type="text" id="apellidos" placeholder="Apellidos" required>
+                </div>
+                <input type="text" id="direccion" placeholder="Dirección (Calle, Número, Colonia)" required>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                    <input type="text" id="ciudad" placeholder="Ciudad" required>
+                    <input type="text" id="estado" placeholder="Estado" required>
+                    <input type="text" id="cp" placeholder="Código Postal" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <input type="tel" id="telefono" placeholder="Teléfono" required>
+                    <input type="email" id="correo" placeholder="Correo Electrónico" required>
+                </div>
+
+                <h3 style="color: #44bd32; margin-top: 20px;">🎧 Configuración de tus Audífonos</h3>
+                <input type="text" id="grabado" placeholder="Mensaje para grabar con láser en el estuche...">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <select id="sabor" style="background: white;">
+                        <option value="">-- Elige el Color Aero --</option>
+                        <option value="azul">Azul Agua Cristalina</option>
+                        <option value="verde">Verde Aurora Eco</option>
+                        <option value="blanco">Blanco Vidrio Brillante</option>
+                    </select>
+                    <select id="relleno" style="background: white;">
+                        <option value="">-- Tipo de Almohadillas --</option>
+                        <option value="foam">Memory Foam Ultra Cómodo</option>
+                        <option value="gel">Gel Refrigerante Hidrófilo</option>
+                    </select>
+                </div>
+                <textarea id="decoracion" placeholder="Especificaciones especiales para el empaque..."></textarea>
+                
+                <div style="display: flex; gap: 30px; font-weight: 600;">
+                    <label style="cursor: pointer;"><input type="checkbox" id="velas" style="width:auto; margin-right:8px;"> ¿Incluir kit de limpieza Pro?</label>
+                    <label style="cursor: pointer;"><input type="checkbox" id="regalo" style="width:auto; margin-right:8px;"> ¿Envoltura para regalo?</label>
+                </div>
+
+                <button type="submit" style="margin-top: 25px; padding: 15px; font-size: 1.3rem; font-weight: bold; color: white; background: linear-gradient(to bottom, #4cd137 0%, #44bd32 50%, #2ed573 100%); border-radius: 30px; border: 2px solid rgba(255,255,255,0.5); cursor: pointer; transition: all 0.3s;">
+                    PAGAR AHORA
+                </button>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        // Control de Música Coordinado
+        window.addEventListener('DOMContentLoaded', () => {
+            let audio = document.getElementById('musicaFondo');
+            if(localStorage.getItem('musicaSonando') === 'true') {
+                audio.play().catch(err => console.log("Hacer un clic para activar música."));
+            }
+        });
+
+        // Sonido de burbuja para los menús
+        document.querySelectorAll('nav a').forEach(boton => {
+            boton.addEventListener('click', () => {
+                new Audio('https://assets.mixkit.co/active_storage/sfx/2040/2040-84.wav').play();
+            });
+        });
+
+        // Carrito Dinámico
+        let productos = {
+            1: { nombre: "Aero Buds Básicos", precio: 140, cant: 0 },
+            2: { nombre: "Aero Pro In-Ear", precio: 120, cant: 0 },
+            3: { nombre: "Aero Crystal Diadema", precio: 5000, cant: 0 }
+        };
+
+        function cambiarCantidad(id, valor) {
+            new Audio('https://assets.mixkit.co/active_storage/sfx/2040/2040-84.wav').play(); // Sonido Burbuja 💧
+            if (productos[id].cant + valor >= 0) {
+                productos[id].cant += valor;
+                document.getElementById(`qty-${id}`).innerText = productos[id].cant;
+                calcularTotal();
+            }
+        }
+
+        function calcularTotal() {
+            let total = 0;
+            let visualCart = document.getElementById('items-carrito');
+            visualCart.innerHTML = "";
+            let vacio = true;
+
+            for (let id in productos) {
+                if (productos[id].cant > 0) {
+                    vacio = false;
+                    let subtotal = productos[id].cant * productos[id].precio;
+                    total += subtotal;
+                    visualCart.innerHTML += `<p>🔹 ${productos[id].nombre} x${productos[id].cant} — $${subtotal}</p>`;
+                }
+            }
+            if (vacio) visualCart.innerHTML = "<p>No has seleccionado ningún producto todavía.</p>";
+            document.getElementById('total-general').innerText = total;
+        }
+
+        function procesarPago(event) {
+            event.preventDefault();
+            let total = document.getElementById('total-general').innerText;
+            if (total === "0") {
+                alert("❌ Tu carrito está vacío.");
+                return;
+            }
+
+            let cliente = {
+                nombre: document.getElementById('nombre').value,
+                totalPagado: total
+            };
+
+            localStorage.setItem('ultimoPedido', JSON.stringify(cliente));
+            new Audio('https://www.soundjay.com/buttons/sounds/button-3.mp3').play(); // Registro exitoso
+
+            alert(`✨ ¡PAGO PROCESADO! ✨\n\nGracias ${cliente.nombre}. Pedido de $${total} guardado localmente.`);
+            document.getElementById('formPago').reset();
+            for (let id in productos) { productos[id].cant = 0; document.getElementById(`qty-${id}`).innerText = 0; }
+            calcularTotal();
+        }
+    </script>
+</body>
+</html>

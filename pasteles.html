@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo In-Ear | AeroSound</title>
+    <style>
+        :root { --azul-aero: #00a8ff; --celeste: #00d2d3; --oscuro: #2f3640; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { 
+            background: linear-gradient(rgba(224, 247, 250, 0.4), rgba(232, 245, 233, 0.4)), url('imagenes/fondo_peces.jpg') no-repeat center center fixed; 
+            background-size: cover; color: var(--oscuro); min-height: 100vh; padding: 20px;
+        }
+        header {
+            background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            padding: 20px; border-radius: 20px; display: flex; justify-content: space-between; align-items: center;
+            border: 1px solid rgba(255,255,255,0.5); box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px;
+        }
+        .btn-regresar {
+            text-decoration: none; color: white; font-weight: bold; padding: 10px 20px; border-radius: 50px;
+            background: linear-gradient(to bottom, #4cd137 0%, #44bd32 100%); border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: all 0.3s;
+        }
+        .btn-regresar:hover { transform: scale(1.05); filter: brightness(1.1); }
+        .grid-catalogo { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; }
+        .item-foto {
+            background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.6); overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            text-align: center; padding-bottom: 15px; transition: transform 0.3s;
+        }
+        .item-foto:hover { transform: translateY(-5px); }
+        .item-foto img { width: 100%; height: 250px; object-fit: cover; background: #fff; }
+        .item-foto h3 { margin: 15px 0 5px; color: #006699; font-size: 1.3rem; }
+        .p-precio { color: #44bd32; font-weight: bold; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="imagenes/logo_delfin.png" style="height: 40px;">
+            <h1 style="color: #0086b3; font-size: 1.8rem;">Colección In-Ear (Chícharo)</h1>
+        </div>
+        <a href="principal.html" class="btn-regresar" onclick="sonarBurbuja()">↩ Volver a la Tienda</a>
+    </header>
+
+    <div class="grid-catalogo">
+        <div class="item-foto"><img src="Imagenes/inear1.jpeg"><h3>Aero In-Ear Classic 01</h3><p class="p-precio">$120</p></div>
+        <div class="item-foto"><img src="Imagenes/inear2.jpeg"><h3>Aero In-Ear Bass 02</h3><p class="p-precio">$130</p></div>
+        <div class="item-foto"><img src="Imagenes/inear3.jpeg"><h3>Aero In-Ear Flow 03</h3><p class="p-precio">$140</p></div>
+    </div>
+
+    <!-- Audio oculto para la música continua -->
+    <audio id="musicaFondo" loop></audio>
+
+    <script>
+        function sonarBurbuja() {
+            new Audio('https://assets.mixkit.co/active_storage/sfx/2040/2040-84.wav').play();
+        }
+
+        const musica = document.getElementById('musicaFondo');
+        const rutaMusica = localStorage.getItem('musicaRuta');
+        const tiempoGuardado = localStorage.getItem('musicaTiempo');
+
+        if (rutaMusica) {
+            musica.src = rutaMusica;
+            if (tiempoGuardado) {
+                musica.currentTime = parseFloat(tiempoGuardado);
+            }
+            musica.play().catch(error => console.log("Autoplay bloqueado hasta interacción."));
+        }
+
+        setInterval(() => {
+            if (!musica.paused) {
+                localStorage.setItem('musicaTiempo', musica.currentTime);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

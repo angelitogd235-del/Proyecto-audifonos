@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenidos | AeroSound</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Jala tu fondo de la carpeta Imagenes */
+            background: linear-gradient(rgba(0, 168, 255, 0.25), rgba(76, 209, 55, 0.25)), 
+                        url('Imagenes/fondo_bienvenida.jpg') no-repeat center center/cover;
+            background-color: #00a8ff; /* Color de respaldo por si no encuentra la foto */
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Contenedor estilo Aero Glass (Vidrio Esmerilado) */
+        .welcome-container {
+            text-align: center;
+            padding: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2), 
+                        inset 0 0 25px rgba(255, 255, 255, 0.3);
+            animation: entradaAero 1.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #ffffff;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0,0,0,0.2);
+            font-weight: bold;
+        }
+
+        p {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            font-weight: 500;
+        }
+
+        /* Botón brillante estilo burbuja / gel */
+        .btn-entrar {
+            display: inline-block;
+            padding: 15px 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffffff;
+            text-decoration: none;
+            background: linear-gradient(to bottom, #00ced1 0%, #0086b3 50%, #006699 100%);
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25), 
+                        inset 0 4px 0 rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-entrar:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0, 206, 209, 0.6);
+            filter: brightness(1.1);
+        }
+
+        @keyframes entradaAero {
+            0% { opacity: 0; transform: scale(0.7) translateY(50px); filter: blur(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-container">
+        <h1>BIENVENIDOS</h1>
+        <p>Siente la pureza del sonido orgánico</p>
+        <a href="principal.html" class="btn-entrar" id="btnEntrar">PRINCIPAL</a>
+    </div>
+
+    <script>
+        document.getElementById('btnEntrar').addEventListener('click', function(e) {
+            e.preventDefault(); 
+            
+            // SONIDO DE BURBUJA REAL AL ENTRAR 💧
+            let bubbleSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2040/2040-84.wav');
+            bubbleSound.play();
+            
+            // Registramos que el usuario activó la navegación para activar la música
+            localStorage.setItem('musicaSonando', 'true');
+            
+            setTimeout(() => {
+                window.location.href = this.href;
+            }, 400); 
+        });
+    </script>
+</body>
+</html>
